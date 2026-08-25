@@ -1,0 +1,551 @@
+<title>Hotel BR 101</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --papel: #f5f2ec;
+    --superficie: #ffffff;
+    --linha-borda: #ddd7ca;
+    --asfalto: #201f1d;
+    --tinta: #201f1d;
+    --tinta-suave: #6b6259;
+    --farol: #c8641a;
+    --farol-forte: #a8500f;
+    --farol-tinta: #fff8ee;
+    --sinal: #b8860b;
+    --ok: #3c6e4a;
+
+    --bg: var(--papel);
+    --surface: var(--superficie);
+    --border: var(--linha-borda);
+    --ink: var(--tinta);
+    --ink-soft: var(--tinta-suave);
+    --accent: var(--farol);
+    --accent-strong: var(--farol-forte);
+    --accent-ink: var(--farol-tinta);
+    --hero-bg: #201f1d;
+    --hero-ink: #f5f2ec;
+    --hero-ink-soft: #c9c2b5;
+    --stripe: var(--sinal);
+    --card-shadow: 0 1px 0 rgba(32,31,29,0.06);
+
+    --ff-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    --ff-body: "Karla", "Segoe UI", sans-serif;
+    --ff-mono: "IBM Plex Mono", "Courier New", monospace;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #16161a;
+      --surface: #1f2024;
+      --border: #34353b;
+      --ink: #f0eee9;
+      --ink-soft: #a9a6a0;
+      --accent: #e2913f;
+      --accent-strong: #f2a75a;
+      --accent-ink: #201205;
+      --hero-bg: #0f1013;
+      --hero-ink: #f2efe9;
+      --hero-ink-soft: #948f88;
+      --stripe: #d9a520;
+      --card-shadow: 0 1px 0 rgba(0,0,0,0.4);
+    }
+  }
+
+  :root[data-theme="dark"]{
+    --bg: #16161a;
+    --surface: #1f2024;
+    --border: #34353b;
+    --ink: #f0eee9;
+    --ink-soft: #a9a6a0;
+    --accent: #e2913f;
+    --accent-strong: #f2a75a;
+    --accent-ink: #201205;
+    --hero-bg: #0f1013;
+    --hero-ink: #f2efe9;
+    --hero-ink-soft: #948f88;
+    --stripe: #d9a520;
+    --card-shadow: 0 1px 0 rgba(0,0,0,0.4);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ -webkit-text-size-adjust: 100%; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    a, button{ transition: color .15s ease, background-color .15s ease, border-color .15s ease, transform .15s ease; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ scroll-behavior: auto !important; }
+  }
+  img{ max-width:100%; display:block; }
+  h1,h2,h3{ font-family: var(--ff-display); text-transform: uppercase; text-wrap: balance; margin: 0; letter-spacing: 0.01em; }
+  p{ margin:0; }
+  .container{ max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  .tab{ font-variant-numeric: tabular-nums; }
+
+  a:focus-visible, button:focus-visible{
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ============ TOPBAR ============ */
+  .topbar{
+    position: sticky; top:0; z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner{
+    display:flex; align-items:center; justify-content: space-between;
+    padding: 0.9rem 0;
+    gap: 1rem;
+  }
+  .brand{
+    font-family: var(--ff-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+    display:flex; align-items:baseline; gap: 0.4rem;
+    text-transform: uppercase;
+  }
+  .brand .km{
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:0.5rem;
+    font-family: var(--ff-body);
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    padding: 0.65rem 1.15rem;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-accent{ background: var(--accent); color: var(--accent-ink); }
+  .btn-accent:hover{ background: var(--accent-strong); }
+  .btn-ghost{ background: transparent; color: var(--ink); border-color: var(--border); }
+  .btn-ghost:hover{ border-color: var(--ink-soft); }
+  .btn-ghost-inverse{ background: transparent; color: var(--hero-ink); border-color: rgba(245,242,236,0.35); }
+  .btn-ghost-inverse:hover{ border-color: var(--hero-ink); }
+
+  /* ============ HERO ============ */
+  .hero{
+    background: var(--hero-bg);
+    color: var(--hero-ink);
+    padding: clamp(3.5rem, 7vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+    position: relative;
+  }
+  .hero-eyebrow{
+    font-family: var(--ff-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--stripe);
+    margin-bottom: 1rem;
+  }
+  .hero h1{
+    font-size: clamp(2.6rem, 6.5vw, 5rem);
+    line-height: 0.98;
+    color: var(--hero-ink);
+    max-width: 16ch;
+  }
+  .hero-sub{
+    margin-top: 1.4rem;
+    max-width: 42ch;
+    font-size: 1.15rem;
+    color: var(--hero-ink-soft);
+  }
+  .hero-ctas{
+    margin-top: 2.2rem;
+    display:flex; flex-wrap: wrap; gap: 0.9rem;
+  }
+  .hero .btn-accent{ font-size: 1rem; padding: 0.85rem 1.5rem; }
+
+  /* road-line divider */
+  .roadline{
+    height: 3px;
+    background-image: repeating-linear-gradient(90deg, var(--stripe) 0 2rem, transparent 2rem 3.6rem);
+    opacity: 0.9;
+  }
+
+  /* ============ FACTS STRIP ============ */
+  .facts{
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .facts-inner{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .fact{
+    padding: 1.6rem 1.5rem;
+    text-align:center;
+    border-left: 1px solid var(--border);
+  }
+  .fact:first-child{ border-left:none; }
+  .fact-value{
+    font-family: var(--ff-display);
+    font-size: 1.9rem;
+    text-transform: uppercase;
+  }
+  .fact-label{
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-top: 0.2rem;
+  }
+
+  /* ============ SECTION HEADERS ============ */
+  section{ padding: clamp(3rem, 6vw, 5rem) 0; }
+  .section-head{ margin-bottom: 2.5rem; max-width: 46ch; }
+  .eyebrow{
+    font-family: var(--ff-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+    display:block;
+  }
+  .section-head h2{ font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+  .section-head p{ margin-top: 0.8rem; color: var(--ink-soft); }
+
+  /* ============ RATES TABLE ============ */
+  .rates{
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+  }
+  .rate-row{
+    display:grid;
+    grid-template-columns: 1fr 2fr auto;
+    gap: 1.5rem;
+    align-items:center;
+    padding: 1.3rem 1.6rem;
+    border-top: 1px solid var(--border);
+  }
+  .rate-row:first-child{ border-top:none; }
+  .rate-name{
+    font-family: var(--ff-display);
+    font-size: 1.3rem;
+    text-transform: uppercase;
+  }
+  .rate-desc{ color: var(--ink-soft); font-size: 0.96rem; }
+  .rate-price{
+    font-family: var(--ff-mono);
+    font-size: 1.4rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: right;
+  }
+  .rate-price small{
+    display:block;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  @media (max-width: 640px){
+    .rate-row{ grid-template-columns: 1fr; gap: 0.4rem; }
+    .rate-price{ text-align:left; }
+  }
+
+  /* ============ AMENITIES ============ */
+  .amenities-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .amenity{
+    background: var(--surface);
+    padding: 1.5rem 1.4rem;
+    display:flex; gap: 0.9rem; align-items:flex-start;
+  }
+  .amenity-mark{
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    width: 1.6rem; height: 1.6rem;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    margin-top: 0.15rem;
+  }
+  .amenity-title{ font-weight: 700; }
+  .amenity-desc{ color: var(--ink-soft); font-size: 0.92rem; margin-top: 0.15rem; }
+
+  /* ============ CTA BAND ============ */
+  .ctaband{
+    background: var(--hero-bg);
+    color: var(--hero-ink);
+  }
+  .ctaband-inner{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(2.2rem, 5vw, 3rem) 0;
+  }
+  .ctaband h2{ color: var(--hero-ink); font-size: clamp(1.5rem, 3vw, 2.1rem); max-width: 22ch; }
+  .ctaband p{ color: var(--hero-ink-soft); margin-top: 0.5rem; }
+
+  /* ============ LOCATION ============ */
+  .loc-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3rem;
+    align-items:start;
+  }
+  @media (max-width: 780px){
+    .loc-grid{ grid-template-columns: 1fr; }
+  }
+  .loc-list{ list-style:none; margin: 1.5rem 0 0; padding:0; display:grid; gap: 0.9rem; }
+  .loc-list li{ display:flex; gap: 0.8rem; }
+  .loc-list .tag{
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    min-width: 4.2rem;
+  }
+  .mile-card{
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    padding: 1.6rem;
+    box-shadow: var(--card-shadow);
+  }
+  .mile-card .tag{ min-width: 5.5rem; }
+
+  /* ============ FOOTER ============ */
+  footer{
+    border-top: 1px solid var(--border);
+    padding: 2.6rem 0 2.2rem;
+  }
+  .foot-grid{
+    display:grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+  }
+  @media (max-width: 640px){ .foot-grid{ grid-template-columns: 1fr; } }
+  .ledger{ margin: 0; display:grid; gap: 0.55rem; }
+  .ledger div{ display:flex; gap: 0.6rem; font-size: 0.95rem; }
+  .ledger dt{ color: var(--ink-soft); min-width: 6rem; }
+  .ledger dd{ margin:0; }
+  .ledger a{ color: var(--ink); }
+  .disclaimer{
+    margin-top: 2rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+</style>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="#top" class="brand">HOTEL BR 101 <span class="km">KM 93,5 · JAGUARÉ/ES</span></a>
+    <a class="btn btn-accent" href="https://wa.me/5527997567894" target="_blank" rel="noopener">Reservar no WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <span class="hero-eyebrow">BR-101 · Km 93,5 · Jaguaré, ES</span>
+      <h1>Sua parada certa na BR-101</h1>
+      <p class="hero-sub">Conforto e tranquilidade para quem roda a estrada. Recepção 24 horas, café da manhã incluso e estacionamento na porta do apartamento — sem desvio, sem complicação.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-accent" href="https://wa.me/5527997567894" target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
+        <a class="btn btn-ghost-inverse" href="#localizacao">Ver localização</a>
+      </div>
+    </div>
+  </section>
+  <div class="roadline" role="presentation"></div>
+
+  <div class="facts">
+    <div class="container facts-inner">
+      <div class="fact">
+        <div class="fact-value tab">KM 93,5</div>
+        <div class="fact-label">Rodovia BR-101</div>
+      </div>
+      <div class="fact">
+        <div class="fact-value">24h</div>
+        <div class="fact-label">Recepção sempre aberta</div>
+      </div>
+      <div class="fact">
+        <div class="fact-value tab">4</div>
+        <div class="fact-label">Tipos de apartamento</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="diarias">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Diárias</span>
+        <h2>Quatro opções, um preço justo</h2>
+        <p>Valores por noite, sem taxa escondida. Café da manhã já incluso em todas as diárias.</p>
+      </div>
+      <div class="rates">
+        <div class="rate-row">
+          <div class="rate-name">Individual</div>
+          <div class="rate-desc">Cama de solteiro ou de casal, pensada para uma pessoa.</div>
+          <div class="rate-price tab">R$ 160<small>por noite</small></div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-name">Duplo</div>
+          <div class="rate-desc">Cama de solteiro para duas pessoas.</div>
+          <div class="rate-price tab">R$ 250<small>por noite</small></div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-name">Triplo</div>
+          <div class="rate-desc">Três camas de solteiro, ou uma de casal e uma de solteiro.</div>
+          <div class="rate-price tab">R$ 330<small>por noite</small></div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-name">Quádruplo</div>
+          <div class="rate-desc">Uma cama de casal e duas de solteiro — ideal para famílias.</div>
+          <div class="rate-price tab">R$ 400<small>por noite</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="estrutura" style="background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Estrutura</span>
+        <h2>O que já vem incluso</h2>
+      </div>
+      <div class="amenities-grid">
+        <div class="amenity">
+          <span class="amenity-mark">✓</span>
+          <div>
+            <div class="amenity-title">Café da manhã de cortesia</div>
+            <div class="amenity-desc">Incluso em todas as diárias, sem custo extra.</div>
+          </div>
+        </div>
+        <div class="amenity">
+          <span class="amenity-mark">✓</span>
+          <div>
+            <div class="amenity-title">Recepção 24 horas</div>
+            <div class="amenity-desc">Chegue a qualquer hora do dia ou da noite.</div>
+          </div>
+        </div>
+        <div class="amenity">
+          <span class="amenity-mark">✓</span>
+          <div>
+            <div class="amenity-title">Wi-Fi grátis e seguro</div>
+            <div class="amenity-desc">Conexão liberada em todos os apartamentos.</div>
+          </div>
+        </div>
+        <div class="amenity">
+          <span class="amenity-mark">✓</span>
+          <div>
+            <div class="amenity-title">Estacionamento na porta</div>
+            <div class="amenity-desc">Vaga em frente ao próprio apartamento.</div>
+          </div>
+        </div>
+        <div class="amenity">
+          <span class="amenity-mark">✓</span>
+          <div>
+            <div class="amenity-title">Ar-condicionado</div>
+            <div class="amenity-desc">Em todos os apartamentos, para qualquer estação.</div>
+          </div>
+        </div>
+        <div class="amenity">
+          <span class="amenity-mark">✓</span>
+          <div>
+            <div class="amenity-title">Jantar sob encomenda</div>
+            <div class="amenity-desc">Disponível mediante combinação com a recepção.</div>
+          </div>
+        </div>
+        <div class="amenity">
+          <span class="amenity-mark">✓</span>
+          <div>
+            <div class="amenity-title">Apartamento acessível</div>
+            <div class="amenity-desc">Opção adaptada disponível para reserva.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ctaband">
+    <div class="container ctaband-inner">
+      <div>
+        <h2>Direto na estrada, sem rodeio.</h2>
+        <p>Manda uma mensagem e garante seu apartamento antes de continuar viagem.</p>
+      </div>
+      <a class="btn btn-accent" href="https://wa.me/5527997567894" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </div>
+
+  <section id="localizacao">
+    <div class="container">
+      <div class="loc-grid">
+        <div>
+          <span class="eyebrow">Localização</span>
+          <h2 style="font-size: clamp(1.7rem, 3.2vw, 2.4rem);">Km 93,5 da BR-101, em Jaguaré</h2>
+          <p style="margin-top:0.8rem; color:var(--ink-soft); max-width: 42ch;">No norte do Espírito Santo, entre os trechos que ligam a Bahia ao Sudeste — parada estratégica para quem roda de carro, moto ou caminhão.</p>
+          <ul class="loc-list">
+            <li><span class="tag">Rodovia</span><span>BR-101, Km 93,5</span></li>
+            <li><span class="tag">Cidade</span><span>Jaguaré — Espírito Santo</span></li>
+            <li><span class="tag">Facebook</span><span><a href="https://www.facebook.com/pousadabr101km93" target="_blank" rel="noopener" style="color:var(--ink);">/pousadabr101km93</a></span></li>
+          </ul>
+        </div>
+        <div class="mile-card">
+          <ul class="loc-list" style="gap: 1.1rem;">
+            <li><span class="tag">WhatsApp</span><span><a href="https://wa.me/5527997567894" style="color:var(--ink);">(27) 99756-7894</a></span></li>
+            <li><span class="tag">E-mail</span><span><a href="mailto:juliopousadabr101@gmail.com" style="color:var(--ink);">juliopousadabr101@gmail.com</a></span></li>
+            <li><span class="tag">Endereço</span><span>BR-101, Km 93,5 — Jaguaré/ES</span></li>
+          </ul>
+          <a class="btn btn-ghost" style="margin-top:1.4rem; width:100%; justify-content:center;" href="https://maps.app.goo.gl/UFzJQeeRav4rWdUK7" target="_blank" rel="noopener">Abrir no Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="margin-bottom:0.8rem;">HOTEL BR 101</div>
+        <p style="color:var(--ink-soft); max-width:36ch;">Sua parada certa na BR-101 — conforto e tranquilidade a qualquer hora do dia ou da noite.</p>
+      </div>
+      <dl class="ledger">
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5527997567894">(27) 99756-7894</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:juliopousadabr101@gmail.com">juliopousadabr101@gmail.com</a></dd></div>
+        <div><dt>Endereço</dt><dd>BR-101, Km 93,5, Jaguaré/ES</dd></div>
+      </dl>
+    </div>
+    <p class="disclaimer">Informações reunidas a partir do site e das redes oficiais do hotel — confirme detalhes de disponibilidade ao reservar.</p>
+  </div>
+</footer>
